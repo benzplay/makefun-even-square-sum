@@ -10,9 +10,10 @@ with open("/input/" + name, "rb") as f:
 # Odd tokens therefore never pay for int(); even ones use Python's exact
 # big integers, so 1,000-digit values square exactly.
 total = 0
+parse = int
 for tok in data.split():
     if not tok[-1] & 1:
-        x = int(tok)
+        x = parse(tok)
         total += x * x
 
 stem = name[:-3] if name.endswith(".in") else name
